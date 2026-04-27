@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Waste Management | KitchenOps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary": "#944a00",
+                    "on-surface-variant": "#43474c",
+                    "on-secondary-container": "#663100",
+                    "on-secondary-fixed-variant": "#713700",
+                    "surface": "#f8f9fa",
+                    "on-secondary-fixed": "#301400",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#82f7d8",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d9dadb",
+                    "tertiary": "#002d23",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#005142",
+                    "tertiary-fixed-dim": "#65dabc",
+                    "tertiary-container": "#004538",
+                    "primary": "#162839",
+                    "on-primary-container": "#96a9be",
+                    "outline": "#74777d",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#3fba9d",
+                    "on-primary-fixed-variant": "#36485b",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2c3e50",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#b5c8df",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdcc5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-fixed": "#d1e4fb",
+                    "surface-variant": "#e1e3e4",
+                    "surface-tint": "#4e6073",
+                    "surface-container": "#edeeef",
+                    "on-primary-fixed": "#091d2e",
+                    "secondary-container": "#fc8f34",
+                    "surface-bright": "#f8f9fa",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed": "#002019",
+                    "inverse-primary": "#b5c8df",
+                    "secondary-fixed-dim": "#ffb783",
+                    "on-surface": "#191c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "lg": "40px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h1": ["Inter"],
+                    "h2": ["Inter"],
+                    "label-caps": ["Space Grotesk"],
+                    "data-mono": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-stripe:nth-child(even) {
+            background-color: #f3f4f5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-white dark:bg-zinc-900 border-b-2 border-zinc-200 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<button class="hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors active:scale-95 duration-100 p-2">
+<span class="material-symbols-outlined text-zinc-900 dark:text-white" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase font-sans">KitchenOps</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-zinc-200">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional chef in a white uniform with a focused expression in a dimly lit kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnwlvuxugC94I4t14VFVzqUrsF7aZHroT8Hmb4TjkPIV9BDZTKM7GMl0jt1PLUsC59JGULbUAK0jdm10Zw72izcZgIwRGEcBJtxqlUQ-CNr6y7UK5M1L954zALk8k9crHJP-enane8zGOjom0H2nXJEXSS6uBWOUN0eZjEAh_l5A-qNsXcyQ4FGBXs7ZhKXfE43kp5B1NVFAyPd0KH4KSdOXIH8OcTgkiWfmileFmUjxYQa9mFPVTmE6CSfYsGHMRXaLe7_1yKIV1n"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden md:flex flex flex-col h-screen py-6 bg-white dark:bg-zinc-900 w-80 border-r-2 border-zinc-200 dark:border-zinc-800 sticky top-16">
+<div class="px-6 mb-8">
+<h2 class="text-2xl font-black text-zinc-900 dark:text-white">Kitchen Management</h2>
+</div>
+<nav class="flex-1">
+<ul class="space-y-1">
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>Production Dashboard</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider bg-zinc-100 text-orange-600 border-l-4 border-orange-600 transition-all" href="#"><span class="material-symbols-outlined" data-icon="delete">delete</span>Waste Management</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>Food Safety (HACCP)</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="factory">factory</span>Supplier Directory</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>Purchase Orders</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>Menu Engineering</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="groups">groups</span>Staff Management</a></li>
+<li><a class="flex items-center gap-4 px-6 py-3 font-sans font-bold text-sm uppercase tracking-wider text-zinc-600 hover:bg-zinc-50 transition-all" href="#"><span class="material-symbols-outlined" data-icon="analytics">analytics</span>Analytics Reports</a></li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-gutter mb-20 md:mb-0">
+<div class="max-w-6xl mx-auto space-y-lg">
+<!-- Header & Daily Counter Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Daily Counter Card -->
+<div class="md:col-span-4 bg-primary text-white p-6 border-b-4 border-secondary shadow-lg flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-label-caps opacity-70">DAILY WASTE COST</span>
+<div class="mt-2 text-5xl font-data-mono font-bold text-secondary-fixed-dim">$412.50</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-sm text-tertiary-fixed">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span>+12% from yesterday</span>
+</div>
+</div>
+<!-- Page Actions -->
+<div class="md:col-span-8 flex flex-col justify-end gap-4">
+<div class="flex justify-between items-center">
+<h2 class="font-h1 text-h1 text-on-background">Waste Management</h2>
+<button class="bg-secondary text-white px-6 h-14 flex items-center gap-3 font-label-caps uppercase active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                                LOG NEW WASTE
+                            </button>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 bg-white border border-outline-variant p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline">TOP CATEGORY</span>
+<span class="font-bold uppercase">Fresh Produce</span>
+</div>
+<span class="material-symbols-outlined text-orange-600" data-icon="nutrition">nutrition</span>
+</div>
+<div class="flex-1 bg-white border border-outline-variant p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline">PRIMARY REASON</span>
+<span class="font-bold uppercase">Expiration</span>
+</div>
+<span class="material-symbols-outlined text-orange-600" data-icon="timer">timer</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Log Action Grid -->
+<section>
+<h3 class="font-label-caps text-label-caps text-outline mb-4">QUICK LOG PRESETS</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<button class="bg-white border border-outline-variant p-6 flex flex-col items-center gap-3 hover:bg-zinc-50 transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="restaurant">restaurant</span>
+<span class="font-label-caps text-xs">COOKING ERROR</span>
+</button>
+<button class="bg-white border border-outline-variant p-6 flex flex-col items-center gap-3 hover:bg-zinc-50 transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="science">science</span>
+<span class="font-label-caps text-xs">SPOILAGE</span>
+</button>
+<button class="bg-white border border-outline-variant p-6 flex flex-col items-center gap-3 hover:bg-zinc-50 transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="event_busy">event_busy</span>
+<span class="font-label-caps text-xs">EXPIRED</span>
+</button>
+<button class="bg-white border border-outline-variant p-6 flex flex-col items-center gap-3 hover:bg-zinc-50 transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="do_not_disturb_on">do_not_disturb_on</span>
+<span class="font-label-caps text-xs">SPILLAGE</span>
+</button>
+</div>
+</section>
+<!-- Recent Entries Table -->
+<section class="bg-white border border-outline-variant">
+<div class="p-4 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps">RECENT WASTE ENTRIES</h3>
+<button class="text-xs font-bold text-orange-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span> EXPORT REPORT
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-white border-b-2 border-zinc-200">
+<th class="text-left p-4 font-label-caps text-[10px] text-outline uppercase">Time</th>
+<th class="text-left p-4 font-label-caps text-[10px] text-outline uppercase">Item Description</th>
+<th class="text-left p-4 font-label-caps text-[10px] text-outline uppercase">Quantity</th>
+<th class="text-left p-4 font-label-caps text-[10px] text-outline uppercase">Reason</th>
+<th class="text-right p-4 font-label-caps text-[10px] text-outline uppercase">Value</th>
+<th class="p-4"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="zebra-stripe border-b border-outline-variant">
+<td class="p-4 font-data-mono text-sm">11:42 AM</td>
+<td class="p-4 font-bold uppercase text-sm">Wagyu Beef Striploin (Trim)</td>
+<td class="p-4 text-sm font-data-mono">1.2 kg</td>
+<td class="p-4"><span class="px-2 py-1 bg-error-container text-error text-[10px] font-bold rounded-sm uppercase">Spoilage</span></td>
+<td class="p-4 text-right font-data-mono font-bold">$118.00</td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-on-background"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="zebra-stripe border-b border-outline-variant">
+<td class="p-4 font-data-mono text-sm">10:15 AM</td>
+<td class="p-4 font-bold uppercase text-sm">Organic Spinach</td>
+<td class="p-4 text-sm font-data-mono">2.5 kg</td>
+<td class="p-4"><span class="px-2 py-1 bg-orange-100 text-orange-600 text-[10px] font-bold rounded-sm uppercase">Expiration</span></td>
+<td class="p-4 text-right font-data-mono font-bold">$32.50</td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-on-background"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="zebra-stripe border-b border-outline-variant">
+<td class="p-4 font-data-mono text-sm">09:30 AM</td>
+<td class="p-4 font-bold uppercase text-sm">Hollandaise Sauce</td>
+<td class="p-4 text-sm font-data-mono">0.8 L</td>
+<td class="p-4"><span class="px-2 py-1 bg-zinc-100 text-zinc-600 text-[10px] font-bold rounded-sm uppercase">Cooking Error</span></td>
+<td class="p-4 text-right font-data-mono font-bold">$14.00</td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-on-background"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="zebra-stripe border-b border-outline-variant">
+<td class="p-4 font-data-mono text-sm">08:45 AM</td>
+<td class="p-4 font-bold uppercase text-sm">San Marzano Tomatoes</td>
+<td class="p-4 text-sm font-data-mono">4 Cans</td>
+<td class="p-4"><span class="px-2 py-1 bg-zinc-100 text-zinc-600 text-[10px] font-bold rounded-sm uppercase">Damaged Cargo</span></td>
+<td class="p-4 text-right font-data-mono font-bold">$28.00</td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-on-background"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="zebra-stripe border-b border-outline-variant">
+<td class="p-4 font-data-mono text-sm">07:20 AM</td>
+<td class="p-4 font-bold uppercase text-sm">Atlantic Salmon Fillet</td>
+<td class="p-4 text-sm font-data-mono">0.5 kg</td>
+<td class="p-4"><span class="px-2 py-1 bg-error-container text-error text-[10px] font-bold rounded-sm uppercase">Spoilage</span></td>
+<td class="p-4 text-right font-data-mono font-bold">$45.00</td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-on-background"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 flex justify-center">
+<button class="text-xs font-bold uppercase tracking-widest text-outline hover:text-orange-600 transition-colors">Load More History</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around h-16 px-2 pb-safe bg-white dark:bg-zinc-900 border-t-2 border-zinc-200 dark:border-zinc-800">
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-[10px] font-black uppercase tracking-widest">HACCP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-600 dark:text-orange-500 border-t-4 border-orange-600 pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Waste</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="text-[10px] font-black uppercase tracking-widest">More</span>
+</a>
+</nav>
+<!-- Contextual FAB (Only for specific primary action) -->
+<button class="md:hidden fixed right-6 bottom-20 bg-secondary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

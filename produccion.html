@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenOps Production Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#191c1d",
+                      "inverse-on-surface": "#f0f1f2",
+                      "secondary": "#944a00",
+                      "on-surface-variant": "#43474c",
+                      "on-secondary-container": "#663100",
+                      "on-secondary-fixed-variant": "#713700",
+                      "surface": "#f8f9fa",
+                      "on-secondary-fixed": "#301400",
+                      "background": "#f8f9fa",
+                      "tertiary-fixed": "#82f7d8",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d9dadb",
+                      "tertiary": "#002d23",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-tertiary-fixed-variant": "#005142",
+                      "tertiary-fixed-dim": "#65dabc",
+                      "tertiary-container": "#004538",
+                      "primary": "#162839",
+                      "on-primary-container": "#96a9be",
+                      "outline": "#74777d",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#3fba9d",
+                      "on-primary-fixed-variant": "#36485b",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#2c3e50",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f3f4f5",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b5c8df",
+                      "inverse-surface": "#2e3132",
+                      "secondary-fixed": "#ffdcc5",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "#e7e8e9",
+                      "primary-fixed": "#d1e4fb",
+                      "surface-variant": "#e1e3e4",
+                      "surface-tint": "#4e6073",
+                      "surface-container": "#edeeef",
+                      "on-primary-fixed": "#091d2e",
+                      "secondary-container": "#fc8f34",
+                      "surface-bright": "#f8f9fa",
+                      "outline-variant": "#c4c6cd",
+                      "on-tertiary-fixed": "#002019",
+                      "inverse-primary": "#b5c8df",
+                      "secondary-fixed-dim": "#ffb783",
+                      "on-surface": "#191c1d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "lg": "40px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "h1": ["Inter"],
+                      "h2": ["Inter"],
+                      "label-caps": ["Space Grotesk"],
+                      "data-mono": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-striping div:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-white dark:bg-zinc-900 border-b-2 border-zinc-200 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase">KitchenOps</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center mr-6">
+<span class="font-sans uppercase tracking-tight font-bold text-orange-600 dark:text-orange-500 text-sm">Dashboard</span>
+<span class="font-sans uppercase tracking-tight font-bold text-zinc-500 dark:text-zinc-400 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 px-2 py-1">Inventory</span>
+<span class="font-sans uppercase tracking-tight font-bold text-zinc-500 dark:text-zinc-400 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 px-2 py-1">Staff</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center overflow-hidden border-2 border-orange-600">
+<img alt="User Profile" data-alt="professional chef portrait in white kitchen uniform with modern kitchen background soft industrial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzSsv4G0F7IZM8ddWOfZBuzNEm0Pe-jwA8EavOg8ceVW043qDABWrN2WJltxvLgP2WXhNiC1jtgD6Xlmf0Bw2Lf23zZASrlNDU33tShewNX8MIyw7fyCJOY3jSOaCHlvZs7-wZJRgfQ1JFHh-3jV6oxLXXmqxbHPmB-o8-6DVFraVJQbt08gRpW62y06sXAbVMh7qjCqGJLpfMSYgHc0zcQxp8JAYMTs-GmMvLD26NCb8VUf5KOQ14Itrb1gQPXSD_EQ1Y33Pnc-Jn"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] w-80 border-r-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-6 sticky top-16">
+<div class="px-6 mb-8">
+<h2 class="font-sans font-bold text-sm uppercase tracking-wider text-zinc-400">Kitchen Management</h2>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 bg-zinc-100 dark:bg-zinc-800 text-orange-600 dark:text-orange-500 border-l-4 border-orange-600 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Production Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span>Waste Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Food Safety (HACCP)</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span>Supplier Directory</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span>Menu Engineering</span>
+</a>
+</nav>
+<div class="px-6 pt-6 border-t border-zinc-100">
+<div class="flex items-center justify-between text-xs font-bold text-zinc-400 uppercase tracking-widest mb-4">
+<span>Kitchen Status</span>
+<span class="text-emerald-600 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                        Active
+                    </span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-4 md:p-gutter lg:p-margin mb-16 lg:mb-0">
+<!-- Header Section -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-caps text-label-caps text-orange-600 mb-2 block uppercase">Current Shift: Lunch Service</span>
+<h2 class="font-h1 text-h1 text-primary">Mise en Place Dashboard</h2>
+</div>
+<div class="flex gap-2">
+<button class="px-4 h-12 border-2 border-primary text-primary font-label-caps uppercase hover:bg-zinc-100 transition-colors">
+                        Print Prep List
+                    </button>
+<button class="px-4 h-12 bg-secondary-container text-on-secondary-container font-label-caps uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                        New Task
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Station Assignment Column -->
+<div class="md:col-span-4 space-y-gutter">
+<!-- Station Status Card -->
+<div class="bg-white border border-[#D5DBDB] p-4 lg:p-6">
+<div class="bg-[#F8F9FA] -m-4 lg:-m-6 mb-4 lg:mb-6 p-4 border-b border-[#D5DBDB] flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-primary uppercase">Station Assignments</h3>
+<span class="material-symbols-outlined text-zinc-400" data-icon="groups">groups</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-900 text-white font-data-mono flex items-center justify-center">S</div>
+<span class="font-body-md font-bold text-primary uppercase text-sm">Saucier</span>
+</div>
+<span class="text-xs font-data-mono bg-zinc-100 px-2 py-1 border border-zinc-200">Chef Marcus</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-900 text-white font-data-mono flex items-center justify-center">G</div>
+<span class="font-body-md font-bold text-primary uppercase text-sm">Garde Manger</span>
+</div>
+<span class="text-xs font-data-mono bg-zinc-100 px-2 py-1 border border-zinc-200">Chef Elena</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-900 text-white font-data-mono flex items-center justify-center">P</div>
+<span class="font-body-md font-bold text-primary uppercase text-sm">Pastry</span>
+</div>
+<span class="text-xs font-data-mono bg-zinc-100 px-2 py-1 border border-zinc-200">Chef Sarah</span>
+</div>
+</div>
+</div>
+<!-- Prep Progress Card -->
+<div class="bg-primary text-white border border-primary p-6">
+<h3 class="font-label-caps text-label-caps text-on-primary-container uppercase mb-4">Daily Prep Progress</h3>
+<div class="text-4xl font-data-mono font-bold mb-2">74%</div>
+<div class="w-full h-3 bg-primary-container border border-white/20 mb-6">
+<div class="h-full bg-secondary-container" style="width: 74%"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] text-on-primary-container uppercase font-bold">Remaining</div>
+<div class="text-lg font-data-mono">12 Items</div>
+</div>
+<div>
+<div class="text-[10px] text-on-primary-container uppercase font-bold">Estimated Time</div>
+<div class="text-lg font-data-mono">2.5 hrs</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Task Board -->
+<div class="md:col-span-8">
+<div class="bg-white border border-[#D5DBDB] min-h-[600px]">
+<div class="bg-[#F8F9FA] p-4 border-b border-[#D5DBDB] flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-primary uppercase">Mise En Place List</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-xs font-bold uppercase text-zinc-400">
+<span class="w-2 h-2 bg-zinc-200 rounded-full"></span> TO DO
+                                </div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase text-orange-600">
+<span class="w-2 h-2 bg-orange-600 rounded-full"></span> IN PROGRESS
+                                </div>
+<div class="flex items-center gap-2 text-xs font-bold uppercase text-emerald-600">
+<span class="w-2 h-2 bg-emerald-600 rounded-full"></span> DONE
+                                </div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-zinc-50 border-b border-[#D5DBDB]">
+<th class="p-4 font-label-caps text-[10px] text-zinc-500 uppercase tracking-widest">Task Item</th>
+<th class="p-4 font-label-caps text-[10px] text-zinc-500 uppercase tracking-widest">Station</th>
+<th class="p-4 font-label-caps text-[10px] text-zinc-500 uppercase tracking-widest">Status</th>
+<th class="p-4 font-label-caps text-[10px] text-zinc-500 uppercase tracking-widest">Deadline</th>
+<th class="p-4"></th>
+</tr>
+</thead>
+<tbody class="zebra-striping">
+<tr class="border-b border-zinc-100">
+<td class="p-4">
+<div class="font-body-md font-bold text-primary">Red Wine Reduction (Demi-Glace)</div>
+<div class="text-xs text-zinc-500">Stock reduction for nightly specials</div>
+</td>
+<td class="p-4"><span class="font-data-mono text-xs border border-zinc-300 px-2 py-0.5">Saucier</span></td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 text-[10px] font-black uppercase bg-orange-100 text-orange-600 border border-orange-200">In Progress</span>
+</td>
+<td class="p-4 font-data-mono text-xs">11:30 AM</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="border-b border-zinc-100">
+<td class="p-4">
+<div class="font-body-md font-bold text-primary">Vanilla Bean Crème Anglaise</div>
+<div class="text-xs text-zinc-500">Infusion and chilling for evening desserts</div>
+</td>
+<td class="p-4"><span class="font-data-mono text-xs border border-zinc-300 px-2 py-0.5">Pastry</span></td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 text-[10px] font-black uppercase bg-emerald-100 text-emerald-600 border border-emerald-200">Done</span>
+</td>
+<td class="p-4 font-data-mono text-xs">10:00 AM</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="border-b border-zinc-100">
+<td class="p-4">
+<div class="font-body-md font-bold text-primary">Brunoise Shallots &amp; Garlic</div>
+<div class="text-xs text-zinc-500">Fine prep for all service stations</div>
+</td>
+<td class="p-4"><span class="font-data-mono text-xs border border-zinc-300 px-2 py-0.5">Prep Unit</span></td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 text-[10px] font-black uppercase bg-zinc-100 text-zinc-400 border border-zinc-200">To Do</span>
+</td>
+<td class="p-4 font-data-mono text-xs">12:30 PM</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="border-b border-zinc-100">
+<td class="p-4">
+<div class="font-body-md font-bold text-primary">Citrus Vinaigrette Emulsion</div>
+<div class="text-xs text-zinc-500">Small batch for seasonal salads</div>
+</td>
+<td class="p-4"><span class="font-data-mono text-xs border border-zinc-300 px-2 py-0.5">Garde Manger</span></td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 text-[10px] font-black uppercase bg-orange-100 text-orange-600 border border-orange-200">In Progress</span>
+</td>
+<td class="p-4 font-data-mono text-xs">11:45 AM</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="border-b border-zinc-100">
+<td class="p-4">
+<div class="font-body-md font-bold text-primary">Dough Fermentation Check</div>
+<div class="text-xs text-zinc-500">Check hydration and yeast activity</div>
+</td>
+<td class="p-4"><span class="font-data-mono text-xs border border-zinc-300 px-2 py-0.5">Pastry</span></td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 text-[10px] font-black uppercase bg-zinc-100 text-zinc-400 border border-zinc-200">To Do</span>
+</td>
+<td class="p-4 font-data-mono text-xs">01:00 PM</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Dashboard Bottom Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-gutter">
+<div class="bg-white border border-[#D5DBDB] p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Covers Expected</div>
+<div class="text-xl font-data-mono font-bold">142</div>
+</div>
+</div>
+<div class="bg-white border border-[#D5DBDB] p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Critical Shortages</div>
+<div class="text-xl font-data-mono font-bold text-error">2 Items</div>
+</div>
+</div>
+<div class="bg-white border border-[#D5DBDB] p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Service Start</div>
+<div class="text-xl font-data-mono font-bold">05:00 PM</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<footer class="md:hidden fixed bottom-0 w-full z-50 flex justify-around h-16 px-2 pb-safe bg-white dark:bg-zinc-900 border-t-2 border-zinc-200 dark:border-zinc-800">
+<a class="flex flex-col items-center justify-center text-orange-600 dark:text-orange-500 border-t-4 border-orange-600 pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-[10px] font-black uppercase tracking-widest">HACCP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Waste</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="text-[10px] font-black uppercase tracking-widest">More</span>
+</a>
+</footer>
+<!-- FAB for quick task addition -->
+<button class="fixed bottom-20 right-6 md:bottom-6 md:right-10 w-14 h-14 bg-orange-600 text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

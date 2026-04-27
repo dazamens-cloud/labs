@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KITCHEN_OPS - Recipe Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#3fba9d",
+                      "primary": "#162839",
+                      "tertiary-container": "#004538",
+                      "secondary-fixed": "#ffdcc5",
+                      "tertiary-fixed-dim": "#65dabc",
+                      "tertiary-fixed": "#82f7d8",
+                      "on-primary-container": "#96a9be",
+                      "surface-container-high": "#e7e8e9",
+                      "surface": "#f8f9fa",
+                      "on-primary-fixed-variant": "#36485b",
+                      "secondary-fixed-dim": "#ffb783",
+                      "secondary": "#944a00",
+                      "inverse-surface": "#2e3132",
+                      "surface-tint": "#4e6073",
+                      "on-secondary-fixed": "#301400",
+                      "surface-container": "#edeeef",
+                      "secondary-container": "#fc8f34",
+                      "primary-fixed-dim": "#b5c8df",
+                      "inverse-primary": "#b5c8df",
+                      "on-primary-fixed": "#091d2e",
+                      "surface-container-highest": "#e1e3e4",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-dim": "#d9dadb",
+                      "outline-variant": "#c4c6cd",
+                      "on-tertiary-fixed": "#002019",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#713700",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#d1e4fb",
+                      "surface-variant": "#e1e3e4",
+                      "surface-container-low": "#f3f4f5",
+                      "on-surface": "#191c1d",
+                      "background": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#663100",
+                      "tertiary": "#002d23",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary-fixed-variant": "#005142",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "outline": "#74777d",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#43474c",
+                      "primary-container": "#2c3e50"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "xs": "4px",
+                      "xl": "64px",
+                      "margin": "32px",
+                      "lg": "40px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Space Grotesk"],
+                      "h2": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "data-mono": ["Space Grotesk"],
+                      "h1": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                      "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 docked full-width top-0 border-b-2 border-slate-200 dark:border-slate-800 shadow-none flex items-center justify-between px-4 h-16 w-full fixed z-40">
+<div class="flex items-center gap-4">
+<button class="active:opacity-80 transition-all duration-100 hover:bg-slate-50 dark:hover:bg-slate-900 p-2 rounded">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-black tracking-tighter text-slate-900 dark:text-white uppercase font-sans">KITCHEN_OPS</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="Profile" data-alt="professional chef in white uniform and hat in a commercial kitchen setting, profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVtmI2oDHbQHLvPz2zPdptJ4ylkk311PaUXPzcESnHlcs_ct6DVJPp6-yUJduCc8IxYG4s2ZXFpAIlovoyy-1O27ZqPjuvcm3n693l8SQC6-lqtCmmbazjZ-UEoJLlXRH5AzXFACreonygZ8WI4hE0vHMTSUBx2gGqvtIpBZih0pNmlVU4YjVd9BhT98LoRCsDqp_oc6AFlVgN1OornWVITezlQDCOn8mAdlbgyJD1Q251w_l5uB37qYhQppl3Abp-14pQ_QGzMK2-"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-24 px-4 max-w-5xl mx-auto">
+<!-- Search & Filters -->
+<section class="mb-lg">
+<div class="flex flex-col gap-sm">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Search Recipes</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-white border-2 border-outline-variant focus:border-secondary outline-none rounded-none font-body-md" placeholder="Search by name, category or ingredient..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Stats Overview (Asymmetric/Modern Industrial) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+<div class="bg-primary text-white p-md border-b-4 border-secondary shadow-none">
+<p class="font-label-caps text-label-caps text-on-primary-container mb-2 uppercase">Total Recipes</p>
+<p class="font-data-mono text-3xl font-bold">142</p>
+</div>
+<div class="bg-white border border-outline-variant p-md shadow-none flex flex-col justify-between">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Average Margin</p>
+<div class="flex items-end gap-2">
+<p class="font-data-mono text-3xl font-bold text-on-surface">68.4%</p>
+<span class="material-symbols-outlined text-on-tertiary-container mb-1" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-md shadow-none flex flex-col justify-between">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Alerts</p>
+<div class="flex items-end gap-2">
+<p class="font-data-mono text-3xl font-bold text-error">12</p>
+<span class="font-label-caps text-[10px] text-error uppercase mb-1">Price spikes</span>
+</div>
+</div>
+</section>
+<!-- Recipe List -->
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-h2 text-h2 text-primary uppercase tracking-tight">Active Escandallos</h2>
+<button class="flex items-center gap-2 bg-secondary text-white px-4 py-2 font-label-caps text-label-caps active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                NEW RECIPE
+            </button>
+</div>
+<div class="bg-white border border-outline-variant">
+<!-- Header Row -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-md py-3 bg-surface-container border-b border-outline-variant font-label-caps text-label-caps text-on-surface-variant">
+<div class="col-span-5">RECIPE NAME</div>
+<div class="col-span-2 text-right">COST/PORTION</div>
+<div class="col-span-2 text-right">MARGIN</div>
+<div class="col-span-3 text-right">STATUS</div>
+</div>
+<!-- List Item 1 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-md py-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="col-span-1 md:col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden border border-outline-variant flex-shrink-0">
+<img alt="Risotto" data-alt="close-up of creamy mushroom risotto with fresh herbs and parmesan in a white bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyfZLCgyoe39vdwy1doEXUvEemj1IyX8ku_7CliHaZ_YSUXgQmFXburJr3bt9q-9lHw1bauRpGBEDF6ta_REcxQ-gI4lP0HzrqPtXSxQAAK4h-Id-QPpk5W1OD7z7WlhYPFb01365CEU3QJkP6jo0WRhXC8zgUM81LHfroNX5zJp8y6efYk0xQXW5i16casydiXr4SzTXI9e1y_htRoCiz4BVCGwgDRVDvRl-09LngEXHMVmSLP4r1Ai7iX_3ZFGGIa_-C4r0BTTLX"/>
+</div>
+<div>
+<p class="font-h2 text-body-md font-bold text-on-surface group-hover:text-secondary transition-colors uppercase">Risotto de Setas</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Entrante / Italian</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Cost:</span>
+<p class="font-data-mono text-on-surface font-bold">€2.45</p>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Margin:</span>
+<p class="font-data-mono text-on-tertiary-container font-bold">72%</p>
+</div>
+<div class="col-span-1 md:col-span-3 flex md:justify-end items-center">
+<span class="bg-on-tertiary-container/10 text-on-tertiary-container px-3 py-1 font-label-caps text-[10px] uppercase border border-on-tertiary-container">Optimized</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-md py-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="col-span-1 md:col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden border border-outline-variant flex-shrink-0">
+<img alt="Short Ribs" data-alt="juicy beef short ribs with dark glaze and microgreens on a charcoal plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQYZsKPmaTZiytw6NLWE1cIM1iEL6SvQsazTVdsF9c_kAkGGCX978gRzAdaf-yw4L8nPufRjlfmeg759B2e4kB19BIODhVSgO0LkAbfCA4SXkAZXbRQDf_6VCE1YL2T7xc9niFn9UQKHIQDkvCOodq80-kCuC21lMw1NPnrC2am9xqlXxpMla0AM1AsPv8RUNzRs4FCEeqEZb56hmtalDFaYs_hO0jGHjR2X8FdUp1ZtE5rn53V9xIGQXAddGyMaBlC67EIpAGpkr6"/>
+</div>
+<div>
+<p class="font-h2 text-body-md font-bold text-on-surface group-hover:text-secondary transition-colors uppercase">Beef Short Ribs</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Principal / Slow Cook</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Cost:</span>
+<p class="font-data-mono text-on-surface font-bold">€8.90</p>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Margin:</span>
+<p class="font-data-mono text-secondary font-bold">58%</p>
+</div>
+<div class="col-span-1 md:col-span-3 flex md:justify-end items-center">
+<span class="bg-secondary/10 text-secondary px-3 py-1 font-label-caps text-[10px] uppercase border border-secondary">Review Cost</span>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-md py-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="col-span-1 md:col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden border border-outline-variant flex-shrink-0">
+<img alt="Salad" data-alt="vibrant garden salad with avocado, radish, and citrus dressing in a textured ceramic bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH-QDFgxv-UqiZPGGOmMW8NhG858ZTjDP9B8D6_GyCsRdDUkZroyPeuBt4dMmzpmTk-BnQlKWzfGOw0BnRYgimS1z8wSc_-KQHADgXcNvmEtEAqtQA_vd3d-Y2zcYVPEMxdaUQcwSl2qaT53d-UNptqKitkdVvIYhbwRyTZWXfpEmLLKTttfFwhqNPtGboZELVnx042s8vG_cNDOsx6lFPUyDLtnzdDCuMnM_im4auaQ3OQpkOL0I3fHq2WnhEor6ZDp22wcjpe0rD"/>
+</div>
+<div>
+<p class="font-h2 text-body-md font-bold text-on-surface group-hover:text-secondary transition-colors uppercase">Ensalada Huerta</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Entrante / Vegan</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Cost:</span>
+<p class="font-data-mono text-on-surface font-bold">€1.15</p>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Margin:</span>
+<p class="font-data-mono text-on-tertiary-container font-bold">85%</p>
+</div>
+<div class="col-span-1 md:col-span-3 flex md:justify-end items-center">
+<span class="bg-on-tertiary-container/10 text-on-tertiary-container px-3 py-1 font-label-caps text-[10px] uppercase border border-on-tertiary-container">Optimized</span>
+</div>
+</div>
+<!-- List Item 4 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-md py-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="col-span-1 md:col-span-5 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden border border-outline-variant flex-shrink-0">
+<img alt="Donut" data-alt="glazed donut with chocolate drizzle and sprinkles on a minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRZUgZTfB6BO3_KPJNBB8LHNJBp4Q4L-5cMwnepsPE3xwFaDrUltpBd_5AfNh8IG-RBAbOaKExXLQci2K9z8kpUZqMYJZmQXUxj2cHmZAQaAT-8XmFHlV6yjCetKlqud0g7kcNPLaA7Pzp3uQN0m0m08DstsMye46mr_OlG0fLcHWKf6rheqfPy21CcD2KrutqLAx5I-gp6zNpdZSuughuGu-apPfyrZkon1xfYlHlHjFEKpGQ3HbP_x4hglbgBuSHLkhAAIzl4of6"/>
+</div>
+<div>
+<p class="font-h2 text-body-md font-bold text-on-surface group-hover:text-secondary transition-colors uppercase">Chocolate Ganache</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Postre / Pastry</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Cost:</span>
+<p class="font-data-mono text-on-surface font-bold">€3.20</p>
+</div>
+<div class="col-span-1 md:col-span-2 flex md:justify-end items-center">
+<span class="md:hidden font-label-caps text-[10px] text-on-surface-variant uppercase mr-2">Margin:</span>
+<p class="font-data-mono text-on-surface font-bold">64%</p>
+</div>
+<div class="col-span-1 md:col-span-3 flex md:justify-end items-center">
+<span class="bg-surface-container-highest text-on-surface-variant px-3 py-1 font-label-caps text-[10px] uppercase border border-outline-variant">Draft</span>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-md flex justify-center">
+<button class="border-2 border-primary text-primary px-8 py-3 font-label-caps text-label-caps hover:bg-primary hover:text-white transition-colors uppercase">
+                Load more recipes
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full border-t-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-50 shadow-none flex justify-between items-stretch h-16">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">DASHBOARD</span>
+</a>
+<!-- Recipes (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-orange-600 text-white rounded-none h-full w-full px-2 active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">RECIPES</span>
+</a>
+<!-- Inventory -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">INVENTORY</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">ORDERS</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">MORE</span>
+</a>
+</nav>
+</body></html>

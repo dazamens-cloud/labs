@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenOps | Staff Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary": "#944a00",
+                    "on-surface-variant": "#43474c",
+                    "on-secondary-container": "#663100",
+                    "on-secondary-fixed-variant": "#713700",
+                    "surface": "#f8f9fa",
+                    "on-secondary-fixed": "#301400",
+                    "background": "#f8f9fa",
+                    "tertiary-fixed": "#82f7d8",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d9dadb",
+                    "tertiary": "#002d23",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#005142",
+                    "tertiary-fixed-dim": "#65dabc",
+                    "tertiary-container": "#004538",
+                    "primary": "#162839",
+                    "on-primary-container": "#96a9be",
+                    "outline": "#74777d",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#3fba9d",
+                    "on-primary-fixed-variant": "#36485b",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2c3e50",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#b5c8df",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdcc5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-fixed": "#d1e4fb",
+                    "surface-variant": "#e1e3e4",
+                    "surface-tint": "#4e6073",
+                    "surface-container": "#edeeef",
+                    "on-primary-fixed": "#091d2e",
+                    "secondary-container": "#fc8f34",
+                    "surface-bright": "#f8f9fa",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed": "#002019",
+                    "inverse-primary": "#b5c8df",
+                    "secondary-fixed-dim": "#ffb783",
+                    "on-surface": "#191c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "lg": "40px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h1": ["Inter"],
+                    "h2": ["Inter"],
+                    "label-caps": ["Space Grotesk"],
+                    "data-mono": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .zebra-stripe:nth-child(even) {
+            background-color: #f3f4f5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-white dark:bg-zinc-900 border-b-2 border-zinc-200 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400">menu</span>
+</button>
+<h1 class="text-xl font-black text-zinc-900 dark:text-white tracking-tighter uppercase font-sans">KitchenOps</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6">
+<span class="text-orange-600 dark:text-orange-500 font-sans uppercase tracking-tight font-bold">Staff Management</span>
+<span class="text-zinc-500 dark:text-zinc-400 font-sans uppercase tracking-tight font-bold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors px-2 py-1">Dashboard</span>
+</div>
+<div class="h-10 w-10 bg-zinc-200 rounded-full overflow-hidden border-2 border-orange-600">
+<img alt="User Profile" data-alt="Close up portrait of a professional chef in a white uniform against a blurred industrial kitchen background, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd9Tg0rV5r22swamLP_QJi-vE0qc9TDfW5DXVoe1qK56Zps1K6ni9n9WtPCfG83b6McxZ2D3kdEhjjO_6yfpbeLxvPrhR7IkR7xaiIffXtoOrq3-cHOtCvVpUy71eMBbzO_rqZ02ECPuc0CKgendLRfEZ5FKgPveG2-Blj1HwYfynqeoRTgr8N0M6180aYr31q2S_n0rNloJvpmA5cQ_6bPyoulXvwaIaVACsQxlFfac08CJ3qPf80ZfWWds1xuFrmG4km-yv9AzyO"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] py-6 w-80 border-r-2 border-zinc-200 dark:border-zinc-800 sticky top-16 bg-white dark:bg-zinc-900">
+<div class="px-6 mb-8">
+<h2 class="text-2xl font-black text-zinc-900 dark:text-white uppercase">Kitchen Management</h2>
+</div>
+<nav class="flex-1">
+<div class="space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all duration-200 ease-in-out font-sans font-bold text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">grid_view</span> Production Dashboard
+                    </a>
+<a class="flex items-center gap-4 px-6 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all duration-200 ease-in-out font-sans font-bold text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">delete</span> Waste Management
+                    </a>
+<a class="flex items-center gap-4 px-6 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all duration-200 ease-in-out font-sans font-bold text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">verified_user</span> Food Safety (HACCP)
+                    </a>
+<a class="flex items-center gap-4 px-6 py-4 bg-zinc-100 dark:bg-zinc-800 text-orange-600 dark:text-orange-500 border-l-4 border-orange-600 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">groups</span> Staff Management
+                    </a>
+<a class="flex items-center gap-4 px-6 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all duration-200 ease-in-out font-sans font-bold text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span> Menu Engineering
+                    </a>
+<a class="flex items-center gap-4 px-6 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all duration-200 ease-in-out font-sans font-bold text-sm uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined">analytics</span> Analytics Reports
+                    </a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-gutter mb-20 md:mb-0">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<span class="font-label-caps text-label-caps text-secondary mb-2 block">ADMINISTRATION</span>
+<h2 class="font-h1 text-h1 text-on-background">Staff Roster &amp; Scheduling</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl">Manage kitchen stations, weekly shift rotations, and access operational training documentation.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-2 border-2 border-primary px-4 py-2 font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">print</span> EXPORT CSV
+                    </button>
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-6 py-2 font-label-caps text-label-caps hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span> NEW SHIFT
+                    </button>
+</div>
+</div>
+<!-- Bento Layout Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Training Quick Access (Vertical Bar) -->
+<div class="col-span-12 lg:col-span-3 order-3 lg:order-1">
+<div class="bg-white border border-outline-variant p-md h-full">
+<h3 class="font-label-caps text-label-caps mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">menu_book</span> TRAINING MANUALS
+                        </h3>
+<div class="space-y-4">
+<a class="group block p-sm border border-outline-variant hover:border-secondary transition-colors" href="#">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono font-bold">SO_014</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-secondary">open_in_new</span>
+</div>
+<p class="font-label-caps text-[11px] text-on-surface mb-1">KNIFE SAFETY &amp; MAINTENANCE</p>
+<p class="text-[10px] text-on-surface-variant">Last updated: 14 days ago</p>
+</a>
+<a class="group block p-sm border border-outline-variant hover:border-secondary transition-colors" href="#">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono font-bold">SO_022</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-secondary">open_in_new</span>
+</div>
+<p class="font-label-caps text-[11px] text-on-surface mb-1">SOUS-VIDE TEMPERATURE LOGS</p>
+<p class="text-[10px] text-on-surface-variant">Last updated: 3 days ago</p>
+</a>
+<a class="group block p-sm border border-outline-variant hover:border-secondary transition-colors" href="#">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono font-bold">SO_009</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-secondary">open_in_new</span>
+</div>
+<p class="font-label-caps text-[11px] text-on-surface mb-1">ALLERGEN CROSS-CONTAMINATION</p>
+<p class="text-[10px] text-on-surface-variant">Last updated: 2 months ago</p>
+</a>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant">
+<div class="bg-primary text-on-primary p-md rounded-lg">
+<p class="font-label-caps text-[10px] text-on-primary-container mb-2">KITCHEN ALERT</p>
+<p class="font-body-md text-sm mb-4">Mandatory health &amp; safety refresher for all Prep Team staff at 15:00 today.</p>
+<button class="w-full bg-white text-primary font-label-caps text-[10px] py-2">ACKNOWLEDGE</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Weekly Shift Calendar (Main Body) -->
+<div class="col-span-12 lg:col-span-9 order-1 lg:order-2">
+<div class="bg-white border border-outline-variant">
+<div class="flex items-center justify-between p-sm border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-4">
+<button class="p-1 hover:bg-zinc-200"><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="font-label-caps text-on-background">WEEK 42 (OCT 16 - OCT 22)</span>
+<button class="p-1 hover:bg-zinc-200"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex border-2 border-outline-variant overflow-hidden">
+<button class="bg-primary text-on-primary px-3 py-1 text-[11px] font-label-caps">WEEK</button>
+<button class="px-3 py-1 text-[11px] font-label-caps hover:bg-zinc-100">DAY</button>
+</div>
+</div>
+</div>
+<!-- Calendar Header -->
+<div class="grid grid-cols-8 border-b border-outline-variant bg-white">
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant flex items-center justify-center">STAFF</div>
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant text-center">MON<br/><span class="text-data-mono text-sm">16</span></div>
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant text-center">TUE<br/><span class="text-data-mono text-sm">17</span></div>
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant text-center">WED<br/><span class="text-data-mono text-sm">18</span></div>
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant text-center">THU<br/><span class="text-data-mono text-sm">19</span></div>
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant text-center">FRI<br/><span class="text-data-mono text-sm">20</span></div>
+<div class="p-sm border-r border-outline-variant font-label-caps text-[10px] text-on-surface-variant text-center">SAT<br/><span class="text-data-mono text-sm">21</span></div>
+<div class="p-sm font-label-caps text-[10px] text-on-surface-variant text-center">SUN<br/><span class="text-data-mono text-sm">22</span></div>
+</div>
+<!-- Staff Rows -->
+<div class="overflow-y-auto max-h-[600px]">
+<!-- Staff 1 -->
+<div class="grid grid-cols-8 border-b border-outline-variant zebra-stripe">
+<div class="p-sm border-r border-outline-variant flex items-center gap-2">
+<div class="w-8 h-8 bg-zinc-200 rounded-full flex-shrink-0">
+<img alt="Chef" class="rounded-full h-full w-full object-cover" data-alt="Profile photo of a male chef with a focused expression, wearing professional black kitchen whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvFD19FFJe8jRH8KXMaAkF4c9PBzdsGlGC2C7xwiIUA_byf4EUUP6aRKjTKvXKB6rHIEnRPv32fvUOLknkFYqJpy3flQRi6bBrjmnUbXs7e7VUyAhn5w4MarkzxJ2upCJjknKMaaX_xuoo0-5KmprEatN-G9fbxWHN2AQh8kcM2z-7PO4m52cKm-QGTl05jM-K4fWNs2EKZrPH2O7Ehlhm9KntAKwWB_tTCNpVNPa-X1CMPNq1HnzQhZHWV5bJoGCk8Ls7NK2fyM5q"/>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-caps text-[10px] truncate">M. RODRIGUEZ</p>
+<p class="text-[9px] text-secondary font-bold">SOUS CHEF</p>
+</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">08:00<br/>16:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">08:00<br/>16:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-zinc-200 text-zinc-500 p-1 text-[9px] font-data-mono text-center w-full">OFF</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">08:00<br/>16:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">08:00<br/>16:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">14:00<br/>23:00</div>
+</div>
+<div class="p-2 flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">14:00<br/>23:00</div>
+</div>
+</div>
+<!-- Staff 2 -->
+<div class="grid grid-cols-8 border-b border-outline-variant zebra-stripe">
+<div class="p-sm border-r border-outline-variant flex items-center gap-2">
+<div class="w-8 h-8 bg-zinc-200 rounded-full flex-shrink-0">
+<img alt="Chef" class="rounded-full h-full w-full object-cover" data-alt="Headshot of a female pastry chef in white uniform with a chef's hat, bright kitchen studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2JXnYxduDx1d_A_Ql81j1_W4DzdMQC8zDHoR8OKcEiMupL63am0vmuN22xyWNWYKOqwVN0DhsMwhUFSDURTgFYbKMMGpF4OKmXT06suDaq3udT7TB0KePUxEoa1TxmSRiQ6z28yHtXvopn2caXlnjXOpNLd7nDLddpPvGcKvuS539S_HiJbBXm0bA3eA_deU6O5zFOfKD6qgwYVYveqYB-xHwaeuoSwCQ9gj3ZD2TjF7kolV0Vo6A8kHku0OWXBtu1-w9vpNtxeS0"/>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-caps text-[10px] truncate">S. CHEN</p>
+<p class="text-[9px] text-on-tertiary-container font-bold">PASTRY</p>
+</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">06:00<br/>14:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">06:00<br/>14:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">06:00<br/>14:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">06:00<br/>14:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-1 text-[9px] font-data-mono text-center w-full">06:00<br/>14:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-zinc-200 text-zinc-500 p-1 text-[9px] font-data-mono text-center w-full">OFF</div>
+</div>
+<div class="p-2 flex items-center justify-center">
+<div class="bg-zinc-200 text-zinc-500 p-1 text-[9px] font-data-mono text-center w-full">OFF</div>
+</div>
+</div>
+<!-- Staff 3 -->
+<div class="grid grid-cols-8 border-b border-outline-variant zebra-stripe">
+<div class="p-sm border-r border-outline-variant flex items-center gap-2">
+<div class="w-8 h-8 bg-zinc-200 rounded-full flex-shrink-0">
+<img alt="Chef" class="rounded-full h-full w-full object-cover" data-alt="Portrait of a young male prep cook in a professional kitchen setting, wearing a black apron." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLofscc0ZxlxOIW5haYlz3SEcTiHwZ3obxFktncjNjaujYfEDtdEtH6GAygmsAkJtJODuUdOW_JsjWbXVwAzK9kpmRF5W1rDsVOR-xkejRQu_xzvu9uAAMmMSGX6kBtKUKbJVxf7hYVjYiFOSSDAH9D-59zhSbAZHgOJkuhfAMgFJkGDK9VwqnfFY0RO9qJT5Axu8vhDnrFBnYk57dGw-2MuScW67rr_OgjVFilyiczEcUreb4n9xqrAo_FW0Mk6HmEZZne0IJgT4_"/>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-caps text-[10px] truncate">J. DOE</p>
+<p class="text-[9px] text-outline font-bold">PREP LINE</p>
+</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-zinc-200 text-zinc-500 p-1 text-[9px] font-data-mono text-center w-full">OFF</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-zinc-200 text-zinc-500 p-1 text-[9px] font-data-mono text-center w-full">OFF</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">15:00<br/>23:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">15:00<br/>23:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">15:00<br/>23:00</div>
+</div>
+<div class="p-2 border-r border-outline-variant flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">15:00<br/>23:00</div>
+</div>
+<div class="p-2 flex items-center justify-center">
+<div class="bg-secondary-container text-white p-1 text-[9px] font-data-mono text-center w-full">15:00<br/>23:00</div>
+</div>
+</div>
+</div>
+<!-- Role Key -->
+<div class="p-sm bg-surface-container-high border-t border-outline-variant flex flex-wrap gap-md">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-tertiary-fixed"></div>
+<span class="text-[10px] font-label-caps">MORNING SHIFT</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-secondary-container"></div>
+<span class="text-[10px] font-label-caps">EVENING SHIFT</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-zinc-200"></div>
+<span class="text-[10px] font-label-caps">DAY OFF</span>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<span class="text-[10px] font-label-caps text-on-surface-variant">TOTAL LABOR HOURS: <span class="text-on-background font-bold">1,420h</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Role Assignment & Performance (Compact Grid) -->
+<div class="col-span-12 order-2 lg:order-3">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white border border-outline-variant p-md">
+<h4 class="font-label-caps text-[10px] text-on-surface-variant mb-4">GRILL STATION</h4>
+<div class="flex items-center justify-between">
+<span class="font-h2 text-h2">M. Rodriguez</span>
+<span class="bg-on-tertiary-container text-on-tertiary text-[10px] px-2 py-1 font-bold">CERTIFIED</span>
+</div>
+<div class="mt-4 h-1 bg-zinc-100 w-full overflow-hidden">
+<div class="bg-secondary h-full w-[85%]"></div>
+</div>
+<p class="text-[10px] mt-2 font-label-caps">COMPETENCY: 85%</p>
+</div>
+<div class="bg-white border border-outline-variant p-md">
+<h4 class="font-label-caps text-[10px] text-on-surface-variant mb-4">SAUTÉ STATION</h4>
+<div class="flex items-center justify-between">
+<span class="font-h2 text-h2">A. Volkov</span>
+<span class="bg-on-tertiary-container text-on-tertiary text-[10px] px-2 py-1 font-bold">CERTIFIED</span>
+</div>
+<div class="mt-4 h-1 bg-zinc-100 w-full overflow-hidden">
+<div class="bg-secondary h-full w-[92%]"></div>
+</div>
+<p class="text-[10px] mt-2 font-label-caps">COMPETENCY: 92%</p>
+</div>
+<div class="bg-white border border-outline-variant p-md">
+<h4 class="font-label-caps text-[10px] text-on-surface-variant mb-4">PREP &amp; GARNISH</h4>
+<div class="flex items-center justify-between">
+<span class="font-h2 text-h2">J. Doe</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-1 font-bold">TRAINING</span>
+</div>
+<div class="mt-4 h-1 bg-zinc-100 w-full overflow-hidden">
+<div class="bg-secondary h-full w-[45%]"></div>
+</div>
+<p class="text-[10px] mt-2 font-label-caps">COMPETENCY: 45%</p>
+</div>
+<div class="bg-white border border-outline-variant p-md">
+<h4 class="font-label-caps text-[10px] text-on-surface-variant mb-4">PASTRY</h4>
+<div class="flex items-center justify-between">
+<span class="font-h2 text-h2">S. Chen</span>
+<span class="bg-on-tertiary-container text-on-tertiary text-[10px] px-2 py-1 font-bold">CERTIFIED</span>
+</div>
+<div class="mt-4 h-1 bg-zinc-100 w-full overflow-hidden">
+<div class="bg-secondary h-full w-[100%]"></div>
+</div>
+<p class="text-[10px] mt-2 font-label-caps">COMPETENCY: 100%</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around h-16 px-2 pb-safe bg-white dark:bg-zinc-900 border-t-2 border-zinc-200 dark:border-zinc-800">
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-[10px] font-black uppercase tracking-widest">HACCP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined">delete_sweep</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Waste</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-600 dark:text-orange-500 border-t-4 border-orange-600 pt-1 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Staff</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 pt-2 hover:text-zinc-900 dark:hover:text-zinc-100 active:bg-zinc-50 dark:active:bg-zinc-800" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-[10px] font-black uppercase tracking-widest">More</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenHQ - Recipe Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c4c6cd",
+                    "on-secondary-fixed-variant": "#713700",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdcc5",
+                    "secondary-container": "#fc8f34",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#2c3e50",
+                    "tertiary-fixed": "#82f7d8",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#b5c8df",
+                    "surface-dim": "#d9dadb",
+                    "surface-bright": "#f8f9fa",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "on-secondary-container": "#663100",
+                    "on-tertiary-fixed-variant": "#005142",
+                    "surface-container": "#edeeef",
+                    "surface-variant": "#e1e3e4",
+                    "on-background": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed-dim": "#b5c8df",
+                    "tertiary-container": "#004538",
+                    "secondary": "#944a00",
+                    "on-error": "#ffffff",
+                    "primary": "#162839",
+                    "on-tertiary-container": "#3fba9d",
+                    "secondary-fixed-dim": "#ffb783",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-tint": "#4e6073",
+                    "on-primary-fixed": "#091d2e",
+                    "on-primary-container": "#96a9be",
+                    "on-tertiary-fixed": "#002019",
+                    "on-primary": "#ffffff",
+                    "outline": "#74777d",
+                    "primary-fixed": "#d1e4fb",
+                    "tertiary-fixed-dim": "#65dabc",
+                    "tertiary": "#002d23",
+                    "on-surface-variant": "#43474c",
+                    "on-secondary-fixed": "#301400",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#36485b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "xs": "4px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "margin": "32px",
+                    "gutter": "24px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "data-mono": ["Space Grotesk"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-caps": ["Space Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-stripe:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D5DBDB;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-20 md:pb-0 md:pl-80">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-0 md:left-80 z-40 bg-white dark:bg-slate-900 border-b border-[#D5DBDB] h-16 flex justify-between items-center px-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-600 cursor-pointer md:hidden">menu</span>
+<h1 class="text-xl font-black text-slate-900 dark:text-white tracking-tighter uppercase">KitchenHQ</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<span class="text-orange-600 font-bold font-label-caps cursor-pointer">Recipes</span>
+<span class="text-slate-600 dark:text-slate-400 font-label-caps cursor-pointer hover:text-orange-600">Inventory</span>
+<span class="text-slate-600 dark:text-slate-400 font-label-caps cursor-pointer hover:text-orange-600">Orders</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center text-white font-bold text-xs border-2 border-white shadow-sm overflow-hidden">
+<img alt="Chef Profile" data-alt="close-up portrait of a professional chef in a white uniform with a clean kitchen background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnqJSP-UHfzvXaMCB5ZWO-laW5NL3w8fvFewRBih7sfFfVSRp-vnF9XXcDGM1sxR1AbnSlndRy_PMIrDhvYvvLpd1zZ26USCsrFaksNnvB2EEZOLEIObQ-CKpGpDgeDqGPVInMK7tkZQ6dREWO3rPaz4MNSUUzpQf-CMGusvJ5q7wXAdKOL7_vdTV4YEfw-q8Z3VdQw_nynJLpLQ9M8SoTsqQWGHsNDBg9pZBgXvLWSDMza4a6c3f7o7jtK2-vPiZUryTBUPKisbrf"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Drawer (Desktop) -->
+<nav class="hidden md:flex fixed inset-y-0 left-0 z-[60] w-80 bg-white dark:bg-slate-900 flex-col border-r-2 border-[#D5DBDB] dark:border-slate-800">
+<div class="p-8 border-b border-[#D5DBDB] dark:border-slate-800">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden">
+<img alt="Chef Marcus" data-alt="professional chef portrait headshot in studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk0_QgxduBUJuMvRRsw2RAkuMrU8m4ftY2bmOTC8l483qrp8L8ddDhkcqbfXQV04zjJLy6xc_jqujrXiVYsDGzWpMKclccTlszlmm9S7W4TP3yH3VBCQzxRO7ayF-t0tJRkaIoz6G39GmrkUv-dl81dCL4FXcSPROFtJ9eIW9zW8cG-OQybE23owwFIcCfikmmRfyIncQZs0oxN-mmr11W3vxiMkkheWt-DimuhlvRzy4GUOfXlVz0yf03s8r0TsJcibp8Kl7nC22C"/>
+</div>
+<div>
+<p class="font-bold text-lg text-slate-900 dark:text-white">Marcus V.</p>
+<p class="text-xs text-slate-500 font-label-caps">Head Chef</p>
+</div>
+</div>
+<p class="text-[10px] text-slate-400 font-label-caps tracking-widest mt-4">STATION 01 / EXECUTIVE KITCHEN</p>
+</div>
+<div class="flex-1 divide-y divide-[#D5DBDB] dark:divide-slate-800">
+<a class="flex items-center gap-4 px-6 py-4 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 bg-slate-100 dark:bg-slate-800 text-orange-600 border-l-4 border-orange-600 transition-all" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-medium">Recipes</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-medium">Suppliers</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-medium">Costing Reports</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</div>
+<div class="p-6 bg-slate-50 dark:bg-slate-950 mt-auto">
+<button class="w-full bg-primary text-white py-3 font-label-caps tracking-widest hover:bg-slate-800 transition-colors">NEW RECIPE</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="mt-16 p-4 md:p-8 max-w-7xl mx-auto">
+<!-- Recipe Header Bento Section -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+<!-- Hero Image & Title -->
+<div class="md:col-span-8 bg-white border border-[#D5DBDB] relative overflow-hidden group">
+<div class="aspect-video w-full overflow-hidden">
+<img alt="Braised Short Rib" class="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700" data-alt="gourmet plated steak with seasonal vegetables and red wine reduction sauce, professional overhead culinary photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWF4WVFr4BT7c2ZelKE1DpHm14Zk4yVVFIhivxFK7vNmmXsG9G_O0BBuhoBTqvEdWJBYuMXgjK1qcLDhOzM3ciX1RBOHQDKVRhUW-ArwMJPTh56btGYJFW9PwR5JEys-If3en1oxh7V5wFHsR__gBDLHDTyVWARyX3BACFjmdpBd4UfXG7LxaLJVW5pOr5AB_HNYmF3VJjFbxxUF98pnYteGJUxHpmRBCQVDDNJzoQCL1vYz0Ak_Eqt0J4WKuF7nadhOXQCBPm65Bh"/>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent text-white">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-orange-600 text-[10px] font-bold px-2 py-0.5 font-label-caps">MAIN COURSE</span>
+<span class="text-white/70 text-xs font-label-caps">ID: #REC-4492</span>
+</div>
+<h2 class="text-4xl font-h1 tracking-tight mb-2">Sous Vide Short Rib with Celeriac Purée</h2>
+<p class="text-white/80 font-body-md max-w-2xl">48-hour slow cooked beef, hand-selected from heritage breeds, served with seasonal roots and marrow jus.</p>
+</div>
+<!-- Quick Cost Breakdown -->
+<div class="md:col-span-4 grid grid-rows-2 gap-6">
+<div class="bg-white border border-[#D5DBDB] p-6 flex flex-col justify-between">
+<div>
+<p class="font-label-caps text-slate-500 mb-1">FOOD COST %</p>
+<h3 class="text-5xl font-data-mono font-bold text-orange-600">28.4<span class="text-2xl">%</span></h3>
+</div>
+<div class="w-full bg-slate-100 h-3 rounded-none overflow-hidden mt-4">
+<div class="bg-orange-600 h-full" style="width: 28.4%"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-2">TARGET: 26.0% | VARIANCE: +2.4%</p>
+</div>
+<div class="bg-primary text-white p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-white/60 mb-1">UNIT MARGIN</p>
+<h3 class="text-4xl font-data-mono font-bold text-on-tertiary-container">$24.50</h3>
+</div>
+<span class="material-symbols-outlined text-on-tertiary-container text-4xl">trending_up</span>
+</div>
+<div class="flex justify-between border-t border-white/10 pt-4 mt-4">
+<div>
+<p class="text-[10px] font-label-caps text-white/60">SALE PRICE</p>
+<p class="font-bold font-data-mono">$38.00</p>
+</div>
+<div>
+<p class="text-[10px] font-label-caps text-white/60">UNIT COST</p>
+<p class="font-bold font-data-mono text-orange-500">$13.50</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Left Column: Ingredients (The Escandallo) -->
+<div class="lg:col-span-2 space-y-8">
+<div class="bg-white border border-[#D5DBDB] overflow-hidden">
+<div class="bg-slate-50 px-6 py-4 border-b border-[#D5DBDB] flex justify-between items-center">
+<h4 class="font-label-caps text-slate-900 tracking-widest">INGREDIENTS LIST (PER 10 PORTIONS)</h4>
+<button class="text-xs font-bold text-primary flex items-center gap-1 border-b border-primary">
+<span class="material-symbols-outlined text-sm">print</span> EXPORT ESCANDALLO
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white border-b border-[#D5DBDB]">
+<th class="px-6 py-4 text-[10px] font-label-caps text-slate-400 uppercase">Item Name</th>
+<th class="px-4 py-4 text-[10px] font-label-caps text-slate-400 uppercase">Quantity</th>
+<th class="px-4 py-4 text-[10px] font-label-caps text-slate-400 uppercase">Unit Price</th>
+<th class="px-4 py-4 text-[10px] font-label-caps text-slate-400 uppercase">Waste %</th>
+<th class="px-6 py-4 text-[10px] font-label-caps text-slate-400 uppercase text-right">Total Cost</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="zebra-stripe hover:bg-slate-50">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900">Heritage Beef Short Rib</p>
+<p class="text-xs text-slate-500">Supplier: Prime Cuts Co.</p>
+</td>
+<td class="px-4 py-4 font-data-mono">2.50 kg</td>
+<td class="px-4 py-4 font-data-mono">$24.00/kg</td>
+<td class="px-4 py-4"><span class="bg-orange-100 text-orange-700 px-2 py-0.5 text-[10px] font-bold">12%</span></td>
+<td class="px-6 py-4 font-data-mono text-right font-bold">$67.20</td>
+</tr>
+<tr class="zebra-stripe hover:bg-slate-50">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900">Organic Celeriac</p>
+<p class="text-xs text-slate-500">Supplier: Local Greens</p>
+</td>
+<td class="px-4 py-4 font-data-mono">1.20 kg</td>
+<td class="px-4 py-4 font-data-mono">$4.50/kg</td>
+<td class="px-4 py-4"><span class="bg-teal-100 text-teal-700 px-2 py-0.5 text-[10px] font-bold">5%</span></td>
+<td class="px-6 py-4 font-data-mono text-right font-bold">$5.67</td>
+</tr>
+<tr class="zebra-stripe hover:bg-slate-50">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900">Beef Marrow Bones</p>
+<p class="text-xs text-slate-500">Supplier: Prime Cuts Co.</p>
+</td>
+<td class="px-4 py-4 font-data-mono">0.80 kg</td>
+<td class="px-4 py-4 font-data-mono">$8.00/kg</td>
+<td class="px-4 py-4"><span class="bg-teal-100 text-teal-700 px-2 py-0.5 text-[10px] font-bold">0%</span></td>
+<td class="px-6 py-4 font-data-mono text-right font-bold">$6.40</td>
+</tr>
+<tr class="zebra-stripe hover:bg-slate-50">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900">Demi-Glace Reduction</p>
+<p class="text-xs text-slate-500">In-house prep</p>
+</td>
+<td class="px-4 py-4 font-data-mono">500 ml</td>
+<td class="px-4 py-4 font-data-mono">$18.00/L</td>
+<td class="px-4 py-4"><span class="bg-teal-100 text-teal-700 px-2 py-0.5 text-[10px] font-bold">2%</span></td>
+<td class="px-6 py-4 font-data-mono text-right font-bold">$9.18</td>
+</tr>
+<tr class="zebra-stripe hover:bg-slate-50">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-900">Clarified Butter</p>
+<p class="text-xs text-slate-500">In-house prep</p>
+</td>
+<td class="px-4 py-4 font-data-mono">200 g</td>
+<td class="px-4 py-4 font-data-mono">$12.00/kg</td>
+<td class="px-4 py-4"><span class="bg-teal-100 text-teal-700 px-2 py-0.5 text-[10px] font-bold">1%</span></td>
+<td class="px-6 py-4 font-data-mono text-right font-bold">$2.42</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-slate-900 text-white">
+<td class="px-6 py-4 text-right font-label-caps tracking-widest" colspan="4">TOTAL PRODUCTION COST (10 PORTIONS)</td>
+<td class="px-6 py-4 text-right font-data-mono font-bold text-xl">$135.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Preparation Steps -->
+<div class="bg-white border border-[#D5DBDB] p-8">
+<h4 class="font-label-caps text-slate-900 tracking-widest mb-8 border-b border-slate-100 pb-4">PREPARATION STEPS &amp; CCP</h4>
+<div class="space-y-10">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-900 text-white flex items-center justify-center font-bold font-data-mono text-xl">01</div>
+<div class="space-y-4">
+<h5 class="text-lg font-bold">Mise en Place &amp; Seasoning</h5>
+<p class="text-slate-600 leading-relaxed">Clean short ribs of excess exterior silver skin. Season aggressively with kosher salt and black pepper. Temper at room temperature for 30 minutes before vacuum sealing.</p>
+<div class="bg-orange-50 border-l-4 border-orange-600 p-4">
+<p class="text-[10px] font-label-caps text-orange-800">ALLERGEN ALERT</p>
+<p class="text-sm text-orange-900">Check for cross-contamination with soy in peppercorn mix.</p>
+</div>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-900 text-white flex items-center justify-center font-bold font-data-mono text-xl">02</div>
+<div class="space-y-4">
+<h5 class="text-lg font-bold">Sous-Vide Immersion</h5>
+<p class="text-slate-600 leading-relaxed">Vacuum seal with thyme and garlic. Cook in circulating bath at 58.5°C for 48 hours. Ensure full water coverage throughout the cycle.</p>
+<div class="bg-teal-50 border-l-4 border-teal-600 p-4">
+<p class="text-[10px] font-label-caps text-teal-800">CCP: CRITICAL CONTROL POINT</p>
+<p class="text-sm text-teal-900">Internal temperature must remain constant. Document temperature every 4 hours in the log book.</p>
+</div>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-900 text-white flex items-center justify-center font-bold font-data-mono text-xl">03</div>
+<div class="space-y-4">
+<h5 class="text-lg font-bold">The Purée &amp; Finishing</h5>
+<p class="text-slate-600 leading-relaxed">Salt-bake celeriac until tender. Blitz with clarified butter and heavy cream until silky. Pass through a chinois for surgical precision texture.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & Actions -->
+<aside class="space-y-8">
+<!-- Kitchen Timer Block -->
+<div class="bg-white border border-[#D5DBDB] p-6 text-center">
+<p class="font-label-caps text-slate-500 mb-4">TOTAL PREP TIME</p>
+<div class="flex justify-center items-baseline gap-2">
+<span class="text-6xl font-data-mono font-bold text-slate-900 tracking-tighter">48:30</span>
+<span class="font-label-caps text-slate-400">HRS</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-8">
+<div class="border border-slate-100 p-3">
+<p class="text-[10px] font-label-caps text-slate-400">HANDS-ON</p>
+<p class="font-bold">45 MIN</p>
+</div>
+<div class="border border-slate-100 p-3">
+<p class="text-[10px] font-label-caps text-slate-400">PASSIVE</p>
+<p class="font-bold">47 HRS</p>
+</div>
+</div>
+</div>
+<!-- Margin Comparison -->
+<div class="bg-white border border-[#D5DBDB] p-8">
+<h4 class="font-label-caps text-slate-900 tracking-widest mb-6 border-b border-slate-100 pb-4 uppercase">Margin Analysis</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs font-label-caps mb-2">
+<span>ACTUAL FOOD COST</span>
+<span class="font-data-mono text-orange-600">28.4%</span>
+</div>
+<div class="w-full bg-slate-100 h-2">
+<div class="bg-orange-600 h-full" style="width: 75%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-label-caps mb-2">
+<span>TARGET FOOD COST</span>
+<span class="font-data-mono text-slate-400">26.0%</span>
+</div>
+<div class="w-full bg-slate-100 h-2">
+<div class="bg-slate-400 h-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-slate-100">
+<div class="flex justify-between items-center bg-error-container p-4">
+<div>
+<p class="text-[10px] font-label-caps text-on-error-container">VARIANCE ALERT</p>
+<p class="text-sm font-bold text-on-error-container">Cost spike in Beef Short Rib (+15%)</p>
+</div>
+<span class="material-symbols-outlined text-on-error-container">warning</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tools Needed -->
+<div class="bg-white border border-[#D5DBDB] p-6">
+<h4 class="font-label-caps text-slate-500 mb-4 tracking-widest text-xs">STATION TOOLS</h4>
+<div class="flex flex-wrap gap-2">
+<span class="bg-slate-100 px-3 py-1 text-xs font-bold font-label-caps text-slate-600">SOUS-VIDE BATH</span>
+<span class="bg-slate-100 px-3 py-1 text-xs font-bold font-label-caps text-slate-600">CHINOIS</span>
+<span class="bg-slate-100 px-3 py-1 text-xs font-bold font-label-caps text-slate-600">VAC-PACKER</span>
+<span class="bg-slate-100 px-3 py-1 text-xs font-bold font-label-caps text-slate-600">VITAMIX</span>
+<span class="bg-slate-100 px-3 py-1 text-xs font-bold font-label-caps text-slate-600">CAST IRON PAN</span>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="space-y-3">
+<button class="w-full bg-orange-600 text-white py-4 font-label-caps tracking-widest font-bold shadow-sm active:scale-95 transition-transform">UPDATE PRICING</button>
+<button class="w-full border-2 border-slate-900 text-slate-900 py-4 font-label-caps tracking-widest font-bold active:scale-95 transition-transform">DUPLICATE RECIPE</button>
+</div>
+</aside>
+</div>
+</div></main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-stretch h-20 bg-white dark:bg-slate-950 border-t-2 border-[#D5DBDB] dark:border-slate-800 z-50">
+<a class="flex flex-col items-center justify-center bg-orange-600 text-white rounded-none h-full px-4 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full px-4 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full px-4 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full px-4 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">delete_outline</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Waste</span>
+</a>
+</nav>
+</body></html>

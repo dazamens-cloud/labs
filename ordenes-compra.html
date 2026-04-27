@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenOps - Purchase Orders</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c1d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary": "#944a00",
+                        "on-surface-variant": "#43474c",
+                        "on-secondary-container": "#663100",
+                        "on-secondary-fixed-variant": "#713700",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed": "#301400",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#82f7d8",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d9dadb",
+                        "tertiary": "#002d23",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#005142",
+                        "tertiary-fixed-dim": "#65dabc",
+                        "tertiary-container": "#004538",
+                        "primary": "#162839",
+                        "on-primary-container": "#96a9be",
+                        "outline": "#74777d",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#3fba9d",
+                        "on-primary-fixed-variant": "#36485b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2c3e50",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b5c8df",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#ffdcc5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#d1e4fb",
+                        "surface-variant": "#e1e3e4",
+                        "surface-tint": "#4e6073",
+                        "surface-container": "#edeeef",
+                        "on-primary-fixed": "#091d2e",
+                        "secondary-container": "#fc8f34",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c4c6cd",
+                        "on-tertiary-fixed": "#002019",
+                        "inverse-primary": "#b5c8df",
+                        "secondary-fixed-dim": "#ffb783",
+                        "on-surface": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "data-mono": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+        }
+        .industrial-border {
+            border: 1px solid #D5DBDB;
+        }
+        .zebra-striping div:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-white border-b-2 border-zinc-200">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-zinc-900 hover:bg-zinc-100 p-2 transition-colors active:scale-95 duration-100" data-icon="menu">menu</button>
+<h1 class="text-xl font-black text-zinc-900 tracking-tighter font-sans uppercase">KitchenOps</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-orange-600 font-sans uppercase tracking-tight font-bold hidden md:block">Main Depot</span>
+<div class="w-10 h-10 rounded-full bg-zinc-200 overflow-hidden border-2 border-orange-600">
+<img alt="User Profile" data-alt="professional chef portrait in a clean white uniform against a blurred industrial kitchen background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl4ss5bV5kJOTq1E8OLxJs6vS0GzwXnqqq9wmr3e4bEPGsPnFrz7ooLzRuF3pfBsLi3GtSlBzYAhz3GaXBFa2y5w1wkFBZYyvZpbi_bIS30TPJaivwOWukJCz82Q-ay8uuUToufWLVZf_29dZWuN17j0qPci6AReEKebNzSJPJ4MDi_FjhNIferW3ajHSy6GVUVbHb71WI8Py0cZmy1DoNGTCsEjtpU6qfLeLS4UIcnm05fFJcoqSY8Q7sSb7wmXqdm8g8QjGMJbb6"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 pb-16 md:pb-0 min-h-screen">
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden md:flex flex-col h-screen py-6 bg-white w-80 border-r-2 border-zinc-200 sticky top-16">
+<div class="px-6 mb-8">
+<h2 class="text-2xl font-black text-zinc-900">Kitchen Management</h2>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-zinc-600 hover:bg-zinc-50 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="grid_view">grid_view</span> Production Dashboard
+                </a>
+<a class="flex items-center px-6 py-3 text-zinc-600 hover:bg-zinc-50 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="delete">delete</span> Waste Management
+                </a>
+<a class="flex items-center px-6 py-3 text-zinc-600 hover:bg-zinc-50 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="verified_user">verified_user</span> Food Safety (HACCP)
+                </a>
+<a class="flex items-center px-6 py-3 bg-zinc-100 text-orange-600 border-l-4 border-orange-600 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="shopping_cart">shopping_cart</span> Purchase Orders
+                </a>
+<a class="flex items-center px-6 py-3 text-zinc-600 hover:bg-zinc-50 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="restaurant_menu">restaurant_menu</span> Menu Engineering
+                </a>
+<a class="flex items-center px-6 py-3 text-zinc-600 hover:bg-zinc-50 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="groups">groups</span> Staff Management
+                </a>
+<a class="flex items-center px-6 py-3 text-zinc-600 hover:bg-zinc-50 font-sans font-bold text-sm uppercase tracking-wider transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="analytics">analytics</span> Analytics Reports
+                </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-gutter overflow-x-hidden">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-lg">
+<div>
+<span class="font-label-caps text-secondary uppercase block mb-1">Procurement Module</span>
+<h2 class="font-h1 text-h1 text-on-background">Purchase Orders</h2>
+</div>
+<button class="bg-secondary-container text-on-secondary-container h-12 px-8 font-label-caps uppercase flex items-center justify-center gap-2 industrial-border hover:bg-secondary hover:text-white transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Create New Order
+                </button>
+</div>
+<!-- Dashboard Stats / Bento Grid Start -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-sm mb-lg">
+<div class="bg-white industrial-border p-md">
+<span class="font-label-caps text-on-surface-variant block mb-2">Total Value (MTD)</span>
+<div class="font-data-mono text-3xl font-bold text-primary">$42,850.20</div>
+<div class="text-xs text-on-tertiary-container mt-1 font-bold">↑ 12% vs last month</div>
+</div>
+<div class="bg-white industrial-border p-md border-l-4 border-l-orange-600">
+<span class="font-label-caps text-on-surface-variant block mb-2">Active Drafts</span>
+<div class="font-data-mono text-3xl font-bold text-primary">08</div>
+<div class="text-xs text-on-surface-variant mt-1">Pending submission</div>
+</div>
+<div class="bg-white industrial-border p-md border-l-4 border-l-secondary-container">
+<span class="font-label-caps text-on-surface-variant block mb-2">In Transit</span>
+<div class="font-data-mono text-3xl font-bold text-primary">14</div>
+<div class="text-xs text-on-surface-variant mt-1">Estimated delivery today</div>
+</div>
+<div class="bg-white industrial-border p-md border-l-4 border-l-tertiary-container">
+<span class="font-label-caps text-on-surface-variant block mb-2">Received (Weekly)</span>
+<div class="font-data-mono text-3xl font-bold text-primary">32</div>
+<div class="text-xs text-on-tertiary-container mt-1 font-bold">98% fulfillment rate</div>
+</div>
+</div>
+<!-- Filters & Tabs -->
+<div class="flex items-center gap-gutter mb-sm border-b-2 border-outline-variant overflow-x-auto whitespace-nowrap scrollbar-hide">
+<button class="pb-3 px-2 font-label-caps border-b-4 border-orange-600 text-orange-600">All Orders</button>
+<button class="pb-3 px-2 font-label-caps border-b-4 border-transparent text-on-surface-variant hover:text-on-surface">Draft</button>
+<button class="pb-3 px-2 font-label-caps border-b-4 border-transparent text-on-surface-variant hover:text-on-surface">Sent</button>
+<button class="pb-3 px-2 font-label-caps border-b-4 border-transparent text-on-surface-variant hover:text-on-surface">Received</button>
+<button class="pb-3 px-2 font-label-caps border-b-4 border-transparent text-on-surface-variant hover:text-on-surface">Cancelled</button>
+</div>
+<!-- Orders List -->
+<div class="bg-white industrial-border overflow-hidden">
+<div class="hidden md:grid grid-cols-12 bg-surface-container p-4 font-label-caps text-on-surface-variant border-b border-outline-variant">
+<div class="col-span-2">Order ID</div>
+<div class="col-span-3">Supplier</div>
+<div class="col-span-2">Date</div>
+<div class="col-span-2 text-right">Total Amount</div>
+<div class="col-span-2 text-center">Status</div>
+<div class="col-span-1 text-center">Action</div>
+</div>
+<div class="zebra-striping">
+<!-- Row 1: Sent -->
+<div class="grid grid-cols-1 md:grid-cols-12 items-center p-4 gap-2 md:gap-0 border-b border-zinc-100 hover:bg-zinc-50 transition-colors">
+<div class="col-span-2 font-data-mono font-bold text-primary">#PO-240901</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="factory">factory</span>
+<span class="font-bold">Atlantic Seafood Wholesalers</span>
+</div>
+<div class="col-span-2 text-on-surface-variant font-data-mono">Sep 14, 2023</div>
+<div class="col-span-2 text-right font-data-mono font-bold">$1,240.50</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-caps text-[10px] industrial-border">SENT</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="visibility">visibility</button>
+</div>
+</div>
+<!-- Row 2: Draft -->
+<div class="grid grid-cols-1 md:grid-cols-12 items-center p-4 gap-2 md:gap-0 border-b border-zinc-100 hover:bg-zinc-50 transition-colors">
+<div class="col-span-2 font-data-mono font-bold text-primary">#PO-240902</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="factory">factory</span>
+<span class="font-bold">Organic Greens Co.</span>
+</div>
+<div class="col-span-2 text-on-surface-variant font-data-mono">Sep 15, 2023</div>
+<div class="col-span-2 text-right font-data-mono font-bold">$450.00</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px] industrial-border">DRAFT</span>
+</div>
+<div class="col-span-1 flex justify-center gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="edit">edit</button>
+</div>
+</div>
+<!-- Row 3: Received -->
+<div class="grid grid-cols-1 md:grid-cols-12 items-center p-4 gap-2 md:gap-0 border-b border-zinc-100 hover:bg-zinc-50 transition-colors">
+<div class="col-span-2 font-data-mono font-bold text-primary">#PO-240899</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="factory">factory</span>
+<span class="font-bold">Global Meat Logistics</span>
+</div>
+<div class="col-span-2 text-on-surface-variant font-data-mono">Sep 12, 2023</div>
+<div class="col-span-2 text-right font-data-mono font-bold">$3,100.25</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container font-label-caps text-[10px] industrial-border">RECEIVED</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="receipt_long">receipt_long</button>
+</div>
+</div>
+<!-- Row 4: Sent -->
+<div class="grid grid-cols-1 md:grid-cols-12 items-center p-4 gap-2 md:gap-0 border-b border-zinc-100 hover:bg-zinc-50 transition-colors">
+<div class="col-span-2 font-data-mono font-bold text-primary">#PO-240898</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="factory">factory</span>
+<span class="font-bold">Dairy Fresh Partners</span>
+</div>
+<div class="col-span-2 text-on-surface-variant font-data-mono">Sep 12, 2023</div>
+<div class="col-span-2 text-right font-data-mono font-bold">$820.10</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-caps text-[10px] industrial-border">SENT</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="visibility">visibility</button>
+</div>
+</div>
+<!-- Row 5: Received -->
+<div class="grid grid-cols-1 md:grid-cols-12 items-center p-4 gap-2 md:gap-0 border-b border-zinc-100 hover:bg-zinc-50 transition-colors">
+<div class="col-span-2 font-data-mono font-bold text-primary">#PO-240895</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="factory">factory</span>
+<span class="font-bold">Vineyard Select Wines</span>
+</div>
+<div class="col-span-2 text-on-surface-variant font-data-mono">Sep 10, 2023</div>
+<div class="col-span-2 text-right font-data-mono font-bold">$2,850.00</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container font-label-caps text-[10px] industrial-border">RECEIVED</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="receipt_long">receipt_long</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar / Pagination -->
+<div class="mt-md flex items-center justify-between">
+<span class="text-xs text-on-surface-variant font-data-mono">Showing 1-10 of 254 orders</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center industrial-border bg-white hover:bg-zinc-100"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-10 h-10 flex items-center justify-center industrial-border bg-zinc-900 text-white font-data-mono">1</button>
+<button class="w-10 h-10 flex items-center justify-center industrial-border bg-white hover:bg-zinc-100 font-data-mono">2</button>
+<button class="w-10 h-10 flex items-center justify-center industrial-border bg-white hover:bg-zinc-100 font-data-mono">3</button>
+<button class="w-10 h-10 flex items-center justify-center industrial-border bg-white hover:bg-zinc-100"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around h-16 bg-white border-t-2 border-zinc-200 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-zinc-500 pt-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 pt-2" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-[10px] font-black uppercase tracking-widest">HACCP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 pt-2" href="#">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Waste</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-600 border-t-4 border-orange-600 pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 pt-2" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="text-[10px] font-black uppercase tracking-widest">More</span>
+</a>
+</nav>
+</body></html>

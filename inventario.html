@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c4c6cd",
+                    "on-secondary-fixed-variant": "#713700",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed": "#ffdcc5",
+                    "secondary-container": "#fc8f34",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#2c3e50",
+                    "tertiary-fixed": "#82f7d8",
+                    "on-surface": "#191c1d",
+                    "inverse-primary": "#b5c8df",
+                    "surface-dim": "#d9dadb",
+                    "surface-bright": "#f8f9fa",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "on-secondary-container": "#663100",
+                    "on-tertiary-fixed-variant": "#005142",
+                    "surface-container": "#edeeef",
+                    "surface-variant": "#e1e3e4",
+                    "on-background": "#191c1d",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed-dim": "#b5c8df",
+                    "tertiary-container": "#004538",
+                    "secondary": "#944a00",
+                    "on-error": "#ffffff",
+                    "primary": "#162839",
+                    "on-tertiary-container": "#3fba9d",
+                    "secondary-fixed-dim": "#ffb783",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-tint": "#4e6073",
+                    "on-primary-fixed": "#091d2e",
+                    "on-primary-container": "#96a9be",
+                    "on-tertiary-fixed": "#002019",
+                    "on-primary": "#ffffff",
+                    "outline": "#74777d",
+                    "primary-fixed": "#d1e4fb",
+                    "tertiary-fixed-dim": "#65dabc",
+                    "tertiary": "#002d23",
+                    "on-surface-variant": "#43474c",
+                    "on-secondary-fixed": "#301400",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#36485b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "xs": "4px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "margin": "32px",
+                    "gutter": "24px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "data-mono": ["Space Grotesk"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-caps": ["Space Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .zebra-stripe:nth-child(even) {
+            background-color: #f3f4f5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-[#D5DBDB] dark:border-slate-800 flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors p-2 rounded">
+<span class="material-symbols-outlined text-orange-600 dark:text-orange-500">menu</span>
+</button>
+<span class="text-xl font-black text-slate-900 dark:text-white tracking-tighter font-sans uppercase">KitchenHQ</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center">
+<span class="font-sans font-medium text-slate-600 dark:text-slate-400">Dashboard</span>
+<span class="font-sans font-medium text-orange-600 font-bold">Inventory</span>
+<span class="font-sans font-medium text-slate-600 dark:text-slate-400">Recipes</span>
+</div>
+<div class="h-10 w-10 rounded-full bg-slate-200 border border-outline-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional chef in white uniform and neckerchief with a focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx7JBo1zXGQgtL2GXVRw1Hf7Gvy7_MQy1XdmZori_RyOzQhrYUtPQwEwnYEG-gR6dzXjfC5V2XLSbHKYH6KrJr0pvmIgGAGrONYhmIPPsnA3Li9nrZ6ZPqGGT6CQv7_CZEVZG7Kbb1N8qsFv85q6kUG8jUN0R2qdhKTgJDMYDYQ8x_XLnJAKLarguQw6I0I0Tav_q9-CQBs5GqR0JQY-Cqsg-MzKRrLZacT_Ska3hoJ3FJha2habkWJG3Ya-bYpY_Aqo8IJeSxCKfF"/>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-4 md:px-margin py-lg max-w-7xl">
+<!-- Page Header & Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-lg">
+<div class="md:col-span-2 flex flex-col justify-end">
+<h1 class="font-h1 text-h1 text-primary mb-2">Inventory Management</h1>
+<p class="text-on-surface-variant font-body-md">Central station for stock levels and procurement.</p>
+</div>
+<div class="bg-white border border-[#D5DBDB] p-md flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Critical Alerts</span>
+<div class="flex items-end justify-between">
+<span class="font-data-mono text-3xl font-bold text-secondary">08</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="bg-primary text-white p-md flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-on-primary-container uppercase">Pending Orders</span>
+<div class="flex items-end justify-between">
+<span class="font-data-mono text-3xl font-bold">03</span>
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+</div>
+</div>
+<!-- Filter & Action Bar -->
+<div class="flex flex-col md:row gap-gutter mb-md items-center justify-between">
+<div class="flex gap-base w-full md:w-auto">
+<button class="px-md py-xs bg-primary text-white font-label-caps flex items-center gap-base active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span> ADD STOCK
+                </button>
+<button class="px-md py-xs border-2 border-primary text-primary font-label-caps flex items-center gap-base hover:bg-slate-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span> CREATE PO
+                </button>
+</div>
+<div class="flex gap-sm w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
+<span class="px-sm py-1 bg-outline-variant text-primary font-label-caps">ALL</span>
+<span class="px-sm py-1 bg-surface-container text-on-surface-variant font-label-caps">DRY</span>
+<span class="px-sm py-1 bg-surface-container text-on-surface-variant font-label-caps">FRESH</span>
+<span class="px-sm py-1 bg-surface-container text-on-surface-variant font-label-caps">MEAT</span>
+</div>
+</div>
+<!-- Inventory List -->
+<div class="bg-white border border-[#D5DBDB] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container border-b border-[#D5DBDB]">
+<tr>
+<th class="p-md font-label-caps text-on-surface-variant">Item Description</th>
+<th class="p-md font-label-caps text-on-surface-variant text-center">Category</th>
+<th class="p-md font-label-caps text-on-surface-variant text-right">Stock Level</th>
+<th class="p-md font-label-caps text-on-surface-variant text-right">Unit</th>
+<th class="p-md font-label-caps text-on-surface-variant text-right">Last Price</th>
+<th class="p-md font-label-caps text-on-surface-variant text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#D5DBDB]">
+<!-- Row 1: Low Stock (Meat) -->
+<tr class="zebra-stripe hover:bg-slate-50 transition-colors">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-8 bg-secondary"></div>
+<div>
+<div class="font-bold text-primary">Wagyu Ribeye MB5+</div>
+<div class="text-[12px] text-on-surface-variant font-data-mono">SKU: MT-0921</div>
+</div>
+</div>
+</td>
+<td class="p-md text-center">
+<span class="bg-error-container text-on-error-container px-base py-xs text-[10px] font-bold uppercase tracking-wider">MEAT</span>
+</td>
+<td class="p-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-secondary font-bold">4.2</span>
+<div class="w-24 h-1 bg-surface-container mt-1">
+<div class="h-full bg-secondary w-[20%]"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-mono">KG</td>
+<td class="p-md text-right font-data-mono text-primary">$84.50</td>
+<td class="p-md text-center">
+<div class="flex justify-center gap-sm">
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">edit</button>
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">add_circle</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Good Stock (Dry) -->
+<tr class="zebra-stripe hover:bg-slate-50 transition-colors">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-8 bg-on-tertiary-container"></div>
+<div>
+<div class="font-bold text-primary">Kosher Salt (Bulk)</div>
+<div class="text-[12px] text-on-surface-variant font-data-mono">SKU: DR-0012</div>
+</div>
+</div>
+</td>
+<td class="p-md text-center">
+<span class="bg-surface-variant text-on-surface-variant px-base py-xs text-[10px] font-bold uppercase tracking-wider">DRY</span>
+</td>
+<td class="p-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-on-tertiary-container font-bold">45.0</span>
+<div class="w-24 h-1 bg-surface-container mt-1">
+<div class="h-full bg-on-tertiary-container w-[85%]"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-mono">KG</td>
+<td class="p-md text-right font-data-mono text-primary">$1.20</td>
+<td class="p-md text-center">
+<div class="flex justify-center gap-sm">
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">edit</button>
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">add_circle</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Medium Stock (Fresh) -->
+<tr class="zebra-stripe hover:bg-slate-50 transition-colors">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-8 bg-secondary-container"></div>
+<div>
+<div class="font-bold text-primary">Heirloom Tomatoes</div>
+<div class="text-[12px] text-on-surface-variant font-data-mono">SKU: FR-4402</div>
+</div>
+</div>
+</td>
+<td class="p-md text-center">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-base py-xs text-[10px] font-bold uppercase tracking-wider">FRESH</span>
+</td>
+<td class="p-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-secondary-container font-bold">12.5</span>
+<div class="w-24 h-1 bg-surface-container mt-1">
+<div class="h-full bg-secondary-container w-[45%]"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-mono">KG</td>
+<td class="p-md text-right font-data-mono text-primary">$6.75</td>
+<td class="p-md text-center">
+<div class="flex justify-center gap-sm">
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">edit</button>
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">add_circle</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Critical Stock (Fresh) -->
+<tr class="zebra-stripe hover:bg-slate-50 transition-colors bg-red-50">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-8 bg-error"></div>
+<div>
+<div class="font-bold text-error">Heavy Cream 35%</div>
+<div class="text-[12px] text-on-surface-variant font-data-mono">SKU: FR-1192</div>
+</div>
+</div>
+</td>
+<td class="p-md text-center">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-base py-xs text-[10px] font-bold uppercase tracking-wider">FRESH</span>
+</td>
+<td class="p-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-error font-bold">1.5</span>
+<div class="w-24 h-1 bg-surface-container mt-1">
+<div class="h-full bg-error w-[5%]"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-mono">LTR</td>
+<td class="p-md text-right font-data-mono text-primary">$4.10</td>
+<td class="p-md text-center">
+<div class="flex justify-center gap-sm">
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">edit</button>
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">add_circle</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Dry -->
+<tr class="zebra-stripe hover:bg-slate-50 transition-colors">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-8 bg-on-tertiary-container"></div>
+<div>
+<div class="font-bold text-primary">Truffle Oil (White)</div>
+<div class="text-[12px] text-on-surface-variant font-data-mono">SKU: DR-0992</div>
+</div>
+</div>
+</td>
+<td class="p-md text-center">
+<span class="bg-surface-variant text-on-surface-variant px-base py-xs text-[10px] font-bold uppercase tracking-wider">DRY</span>
+</td>
+<td class="p-md text-right">
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-on-tertiary-container font-bold">2.0</span>
+<div class="w-24 h-1 bg-surface-container mt-1">
+<div class="h-full bg-on-tertiary-container w-[100%]"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right font-data-mono">LTR</td>
+<td class="p-md text-right font-data-mono text-primary">$112.00</td>
+<td class="p-md text-center">
+<div class="flex justify-center gap-sm">
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">edit</button>
+<button class="material-symbols-outlined text-primary-container hover:text-secondary">add_circle</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-surface-container p-md flex justify-between items-center border-t border-[#D5DBDB]">
+<span class="text-label-caps text-on-surface-variant">Showing 5 of 284 Items</span>
+<div class="flex gap-base">
+<button class="px-md py-xs border border-[#D5DBDB] bg-white text-primary font-label-caps">Previous</button>
+<button class="px-md py-xs border border-[#D5DBDB] bg-white text-primary font-label-caps">Next</button>
+</div>
+</div>
+</div>
+</main>
+<!-- NavigationDrawer (Hidden on mobile by default) -->
+<aside class="hidden lg:flex fixed inset-y-0 left-0 z-[60] flex-col h-full w-80 bg-white dark:bg-slate-900 border-r-2 border-[#D5DBDB] dark:border-slate-800 shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform">
+<div class="p-md border-b border-[#D5DBDB] dark:border-slate-800 flex items-center gap-sm">
+<div class="h-12 w-12 rounded bg-orange-600 flex items-center justify-center text-white font-black text-2xl">K</div>
+<div>
+<div class="font-sans font-black text-slate-900 dark:text-white text-xl uppercase tracking-tighter">KitchenHQ</div>
+<div class="text-[10px] text-orange-600 font-bold tracking-widest uppercase">Operations Pro</div>
+</div>
+</div>
+<div class="flex-grow flex flex-col divide-y divide-[#D5DBDB] dark:divide-slate-800">
+<nav class="py-sm">
+<a class="flex items-center gap-md text-slate-700 dark:text-slate-300 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-sans font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-md bg-slate-100 dark:bg-slate-800 text-orange-600 border-l-4 border-orange-600 px-6 py-4 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-sans font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-md text-slate-700 dark:text-slate-300 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-sans font-medium">Suppliers</span>
+</a>
+<a class="flex items-center gap-md text-slate-700 dark:text-slate-300 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-sans font-medium">Staff Management</span>
+</a>
+<a class="flex items-center gap-md text-slate-700 dark:text-slate-300 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-sans font-medium">Costing Reports</span>
+</a>
+</nav>
+</div>
+<div class="p-md bg-surface-container border-t border-[#D5DBDB]">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-slate-400 rounded-full border-2 border-white"></div>
+<div>
+<div class="font-bold text-sm text-primary">Marcus V.</div>
+<div class="text-[10px] text-on-surface-variant font-bold uppercase">Executive Chef</div>
+</div>
+<button class="ml-auto material-symbols-outlined text-on-surface-variant">logout</button>
+</div>
+</div>
+</aside>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-stretch h-20 bg-white dark:bg-slate-950 border-t-2 border-[#D5DBDB] dark:border-slate-800 z-50">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full px-4 hover:bg-slate-50 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-orange-600 text-white rounded-none h-full px-4 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full px-4 hover:bg-slate-50 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 h-full px-4 hover:bg-slate-50 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">delete_outline</span>
+<span class="text-[11px] font-bold uppercase tracking-widest mt-1">Waste</span>
+</a>
+</nav>
+</body></html>

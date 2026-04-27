@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kitchen OS - Main Menu Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#944a00",
+                        "on-secondary-fixed": "#301400",
+                        "on-surface-variant": "#43474c",
+                        "primary-fixed-dim": "#b5c8df",
+                        "surface-dim": "#d9dadb",
+                        "primary-container": "#2c3e50",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed-variant": "#005142",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb783",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#002019",
+                        "on-primary-fixed-variant": "#36485b",
+                        "on-primary-fixed": "#091d2e",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b5c8df",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c4c6cd",
+                        "secondary-fixed": "#ffdcc5",
+                        "on-primary-container": "#96a9be",
+                        "surface-bright": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#82f7d8",
+                        "surface-container": "#edeeef",
+                        "outline": "#74777d",
+                        "surface": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-container": "#3fba9d",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#65dabc",
+                        "surface-variant": "#e1e3e4",
+                        "primary": "#162839",
+                        "on-secondary-fixed-variant": "#713700",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-low": "#f3f4f5",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4e6073",
+                        "tertiary": "#002d23",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#d1e4fb",
+                        "tertiary-container": "#004538",
+                        "secondary-container": "#fc8f34",
+                        "on-secondary-container": "#663100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "xl": "64px",
+                        "sm": "12px",
+                        "margin": "32px",
+                        "md": "24px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Space Grotesk"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .zebra-striping div:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar Component -->
+<header class="bg-white dark:bg-slate-950 border-b-2 border-slate-300 dark:border-slate-800 flex justify-between items-center px-6 h-16 w-full fixed top-0 z-50 transition-colors duration-150 ease-in-out">
+<div class="flex items-center gap-4">
+<button class="text-orange-600 dark:text-orange-500 hover:bg-slate-100 dark:hover:bg-slate-900 p-2 rounded transition-colors duration-150 ease-in-out">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-['Space_Grotesk'] font-black tracking-tighter text-slate-900 dark:text-slate-50 text-xl uppercase">Kitchen OS</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3">
+<span class="text-slate-600 dark:text-slate-400 font-label-caps text-right hidden sm:block">
+                    Chef Marcus<br/><span class="opacity-70">Head Chef</span>
+</span>
+<div class="w-10 h-10 rounded-full border-2 border-orange-600 overflow-hidden bg-slate-200">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional chef in white uniform with serious expression, close-up portrait, industrial kitchen lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnYH_YxNekcGeHiP4xOvTT4IjGJSPl9-ctOmw0NzW2K11gojsKS8AY2weHBjgWSOkm-TGA_6FGt-7ChfRCcEMILcu7TZXMbLrz4bt_zG1f9Bq2dYdJvzTMytb4fWec5GgwCB_GN81pJ6BY4OkatbXTEGnTZoQS-OhN6TxZ2W03zdLuu7Jg5L4C1jmL0D3ZtzF3wzmf_-k0_pqzEwNayAWvo5art8e_ENrL2R-kJEpUN4q19D2mB63QWBMzdKN_6PBeLhwFHOoUYeYH"/>
+</div>
+</div>
+</div>
+</header>
+<!-- NavigationDrawer Shell (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-screen w-64 pt-16 bg-white dark:bg-slate-950 border-r-2 border-slate-300 dark:border-slate-800 hidden md:flex flex-col z-40">
+<div class="p-6">
+<span class="font-['Inter'] text-sm font-semibold uppercase tracking-wider text-orange-600 font-black">Kitchen Management</span>
+</div>
+<nav class="flex-1 overflow-y-auto px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-slate-100 dark:bg-slate-900 border-l-4 border-orange-600 text-slate-900 dark:text-white font-['Inter'] text-sm font-semibold uppercase tracking-wider active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Production</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="delete_outline">delete_outline</span>
+<span>Waste</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Safety</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span>Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span>Engineering</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-['Inter'] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-orange-600 active:scale-95 duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 px-gutter pb-xl transition-all duration-300">
+<!-- User Profile Header Section -->
+<section class="mb-lg">
+<div class="flex items-center justify-between bg-white border border-outline-variant p-md rounded-lg">
+<div class="flex items-center gap-4">
+<div class="bg-primary text-on-primary w-16 h-16 flex items-center justify-center rounded">
+<span class="material-symbols-outlined" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h2 class="font-h1 text-h1 text-primary">Main Menu Hub</h2>
+<p class="font-body-md text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary-container rounded-full animate-pulse"></span>
+                            Welcome back, Chef Marcus. Kitchen status: Active Service.
+                        </p>
+</div>
+</div>
+<div class="hidden lg:flex flex-col items-end">
+<span class="font-label-caps text-on-surface-variant">Shift Progress</span>
+<div class="w-48 h-2 bg-surface-container-highest mt-xs">
+<div class="bg-secondary-container h-full w-[65%]"></div>
+</div>
+<span class="font-data-mono mt-xs text-xs">04:32:15 Remaining</span>
+</div>
+</div>
+</section>
+<!-- Navigation Grid Organized by Category -->
+<div class="space-y-lg">
+<!-- Category: Operational -->
+<section>
+<div class="flex items-center gap-base mb-md border-l-4 border-secondary pl-base">
+<h3 class="font-label-caps text-secondary text-base uppercase tracking-widest">Operational</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Production Dashboard -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-secondary transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-secondary-container transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-secondary-container" data-icon="dashboard">dashboard</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Production Dashboard</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Real-time prep lists and station progress tracking.</p>
+</div>
+</button>
+<!-- Waste Management -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-secondary transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-secondary-container transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-secondary-container" data-icon="delete_outline">delete_outline</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Waste Management</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Log daily scrap and spoilage to optimize food costs.</p>
+</div>
+</button>
+<!-- Food Safety -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-secondary transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-secondary-container transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-secondary-container" data-icon="verified_user">verified_user</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Food Safety</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Temperature logs, HACCP checklists, and compliance.</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Category: Logistics -->
+<section>
+<div class="flex items-center gap-base mb-md border-l-4 border-primary pl-base">
+<h3 class="font-label-caps text-primary text-base uppercase tracking-widest">Logistics</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Supplier Directory -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-primary transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-primary transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-primary" data-icon="factory">factory</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Supplier Directory</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Contact info, delivery schedules, and price tracking.</p>
+</div>
+</button>
+<!-- Purchase Orders -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-primary transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-primary transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-primary" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Purchase Orders</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Draft, submit, and receive incoming inventory.</p>
+</div>
+</button>
+<!-- Decorative Spacer for Layout Balance on Desktop -->
+<div class="hidden lg:flex flex-col bg-surface-container-lowest border-2 border-dashed border-outline-variant p-md items-center justify-center opacity-40">
+<span class="material-symbols-outlined text-4xl" data-icon="add_circle">add_circle</span>
+<p class="font-label-caps mt-xs">Add Widget</p>
+</div>
+</div>
+</section>
+<!-- Category: Management -->
+<section>
+<div class="flex items-center gap-base mb-md border-l-4 border-on-tertiary-container pl-base">
+<h3 class="font-label-caps text-on-tertiary-container text-base uppercase tracking-widest">Management</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Menu Engineering -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-on-tertiary-container transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-tertiary-container transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-tertiary" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Menu Engineering</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Recipe costing, theoretical margins, and allergen info.</p>
+</div>
+</button>
+<!-- Staff Management -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-on-tertiary-container transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-tertiary-container transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-tertiary" data-icon="groups">groups</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Staff Management</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Rosters, training progress, and performance logs.</p>
+</div>
+</button>
+<!-- Analytics -->
+<button class="group flex flex-col text-left bg-white border border-outline-variant hover:border-on-tertiary-container transition-all duration-150 active:scale-[0.98]">
+<div class="p-lg bg-surface-container-low group-hover:bg-tertiary-container transition-colors duration-150">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:text-on-tertiary" data-icon="analytics">analytics</span>
+</div>
+<div class="p-md">
+<h4 class="font-h2 text-h2 text-primary">Analytics</h4>
+<p class="font-body-md text-on-surface-variant mt-xs">Visual reports on P&amp;L, usage variance, and sales.</p>
+</div>
+</button>
+</div>
+</section>
+</div>
+<!-- Bottom Section: Quick Links -->
+<footer class="mt-xl pt-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-md">
+<div class="flex gap-md">
+<button class="flex items-center gap-2 font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="help_outline">help_outline</span>
+                    Help &amp; Documentation
+                </button>
+<button class="flex items-center gap-2 font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+                    App Settings
+                </button>
+</div>
+<button class="w-full sm:w-auto px-lg py-md bg-transparent border-2 border-primary text-primary font-label-caps uppercase hover:bg-primary hover:text-on-primary transition-all duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout from Terminal
+            </button>
+</footer>
+</main>
+<!-- FAB (Suppressed for this screen as per "Contextual FAB Suppression" rules) -->
+</body></html>
